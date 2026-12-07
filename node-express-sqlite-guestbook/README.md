@@ -2,7 +2,7 @@
 
 A guestbook lets visitors sign with their name and a note, then keeps every entry through refreshes, restarts, and new deployments. Tokay runs it as one Web Service and keeps its SQLite file safe between deployments.
 
-The page, the form, and the storage live in one small `server.js` file, so you can read the whole app in a few minutes. It is also the sample app behind [Try Tokay](https://tokay.io/try-tokay), the quickest way to see what Tokay does before you bring your own code.
+The page, the form, and the storage live in one small `server.js` file, so you can read the whole app in a few minutes. It is also the sample app behind [See Tokay in action](https://tokay.io/try-tokay), the quickest way to see what Tokay does before you bring your own code.
 
 ## Guide and download
 
