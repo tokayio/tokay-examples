@@ -19,10 +19,11 @@ database.exec(`
   )
 `);
 
-const entryCount = database.prepare('SELECT COUNT(*) AS count FROM entries').get().count;
-if (entryCount === 0) {
+// Notes already saved when this copy started, from earlier versions or restarts.
+const savedAtStart = database.prepare('SELECT COUNT(*) AS count FROM entries').get().count;
+if (savedAtStart === 0) {
   database.prepare('INSERT INTO entries (name, message) VALUES (?, ?)')
-    .run('Your host', 'Welcome. Leave a note for the next visitor.');
+    .run('Tokay', 'Welcome. Sign the book, then deploy this app again. Your note will still be here.');
 }
 
 app.use(express.urlencoded({ extended: false }));
@@ -89,7 +90,7 @@ const page = ({ error = '', draft = {} } = {}) => {
     </form>
     <p class="count">${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}</p>
     <section class="entries">${cards}</section>
-    <p class="boot">This version started ${escapeHtml(bootedAt.toUTCString())}</p>
+    <p class="boot">This version started ${escapeHtml(bootedAt.toUTCString())} and found ${savedAtStart} saved ${savedAtStart === 1 ? 'note' : 'notes'}.</p>
   </main>
 </body>
 </html>`;

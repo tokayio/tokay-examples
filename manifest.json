@@ -9,7 +9,6 @@
     "Coworker and mixed access apps"
   ],
   "examples": [
-    "deploy-me",
     "node-express-api",
     "python-fastapi-api",
     "go-api",
@@ -39,6 +38,7 @@
     "node-slack-bot",
     "node-express-bullmq-redis-statement-generator",
     "node-websocket-chat",
+    "node-express-sqlite-guestbook",
     "node-sqlite-uploads-receipt-box",
     "python-pdf-invoice-generator",
     "node-prisma-migrations-walkthrough",
@@ -46,7 +46,6 @@
     "node-internal-visitor-registration"
   ],
   "featured": [
-    "deploy-me",
     "node-vite-react-express-postgres-watchlist",
     "node-discord-bot",
     "node-replace-a-zap",

@@ -1,5 +1,5 @@
 {
-  "name": "tokay-deploy-me",
+  "name": "tokay-node-express-sqlite-guestbook",
   "version": "1.0.0",
   "private": true,
   "type": "commonjs",

@@ -1,19 +1,21 @@
-# Deploy me
+# Node Express SQLite guestbook
 
-A guestbook lets visitors leave their name and a note, then keeps every entry through refreshes and new deployments. Tokay runs it as one Web Service and preserves its SQLite data.
+A guestbook lets visitors sign with their name and a note, then keeps every entry through refreshes, restarts, and new deployments. Tokay runs it as one Web Service and keeps its SQLite file safe between deployments.
 
-You can see the page, form handling, and storage in one small `server.js` file. Start here when you want to understand a complete app before moving to a framework or managed database.
+The page, the form, and the storage live in one small `server.js` file, so you can read the whole app in a few minutes. It is also the sample app behind [Try Tokay](https://tokay.io/try-tokay), the quickest way to see what Tokay does before you bring your own code.
 
 ## Guide and download
 
-Read the full guide at https://tokay.io/examples/deploy-me. You can also download the
-complete project at https://tokay.io/examples/downloads/deploy-me.zip.
+Read the full guide at https://tokay.io/examples/node-express-sqlite-guestbook. You can also download the
+complete project at https://tokay.io/examples/downloads/node-express-sqlite-guestbook.zip.
 
 ## What it does
 
-The page opens with a welcome entry and a form for your name and note.
+The page opens with a welcome note from Tokay and a form for your name and note.
 
 Press **Sign the book** and your message appears at the top with its author and time. The entry count updates with it.
+
+The last line of the page says when this version started and how many saved notes it found. After a new deployment, that line is where you watch your data come through.
 
 Leave either field blank and the page asks you to fill in both without losing what you already typed.
 
@@ -42,9 +44,9 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 ## Try it
 
-1. Add your name and a note, then refresh the page.
-2. Return to the Service page and deploy the same code again.
-3. Open the live URL. Your note is still there because Tokay preserved the SQLite file.
+1. Sign the book with your name and a note.
+2. Deploy the same code again from the Service page, or ask your assistant to redeploy it.
+3. Open the live URL. The start time on the last line is new, and your note is still at the top.
 
 ## How it works
 
@@ -58,4 +60,4 @@ This guestbook has no secret to configure. Tokay gives the app a persistent dire
 
 ## Grow from here
 
-Try the [PostgreSQL task tracker](../node-express-postgres-task-tracker) when you want a larger app with tasks, filters, and an API.
+Try the [PostgreSQL task tracker](../node-express-postgres-task-tracker) when you want a larger app with tasks, filters, and an API. When your own app is ready, [Getting started](https://tokay.io/getting-started) shows every way to bring it to Tokay.
