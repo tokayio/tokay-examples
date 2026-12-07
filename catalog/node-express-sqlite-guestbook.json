@@ -1,5 +1,5 @@
 {
-  "category": "Persistent storage and SQLite",
+  "category": "Start with your language",
   "runtime": "Node.js",
   "framework": "Express",
   "serviceTypes": ["web"],

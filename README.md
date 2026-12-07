@@ -4,7 +4,7 @@ Pick the example closest to what you want to deploy. Every folder is a complete,
 
 Browse the full guides and downloads at [tokay.io/examples](https://tokay.io/examples) before you clone anything.
 
-New to Tokay? [Deploy a sample app](https://tokay.io/try-tokay) first. The [Node Express SQLite guestbook](./node-express-sqlite-guestbook) goes online in a few minutes and keeps your notes through every deployment.
+If this is your first time using Tokay, start with the [Node Express SQLite guestbook](./node-express-sqlite-guestbook). You will put a guestbook online, add a message, and prove that the message survives another deployment.
 
 Each README tells you what the app needs, which choices to make in Tokay, and what to try when the deployment is ready.
 
@@ -34,25 +34,27 @@ Complete any required setup on each Service's **Environment** page and follow th
 
 ## Featured examples
 
-1. [Movie and show watchlist](./node-vite-react-express-postgres-watchlist) shows how a Vite client, Express server, and PostgreSQL database deploy together.
-2. [Discord bot](./node-discord-bot) stays connected on an always on server and gives you useful logs when you test its commands.
-3. [Replace a Zap](./node-replace-a-zap) receives lead requests and sends a scheduled digest from the same saved data.
-4. [Event tickets](./node-nextjs-postgres-event-tickets) lets you reserve tickets through a server rendered Next.js app, with optional Stripe test checkout.
-5. [AI research queue](./python-fastapi-postgres-ai-research-queue) keeps long AI research jobs moving and resumes unfinished work after a crash.
-6. [Private sales analytics MCP](./node-express-sqlite-mcp-orders) gives your headless agent read only sales tools protected by a Machine credential.
-7. [OAuth MCP task inbox](./node-express-sqlite-oauth-mcp-task-list) shows how to deploy a remote MCP server for multiple users with visitor OAuth and no OAuth code.
-8. [Support dashboard](./python-streamlit-support-dashboard) gives coworkers a private dashboard without adding login code to the app.
+1. [Node Express SQLite guestbook](./node-express-sqlite-guestbook) puts a guestbook online and proves that its SQLite data survives another deployment.
+2. [Movie and show watchlist](./node-vite-react-express-postgres-watchlist) shows how a Vite client, Express server, and PostgreSQL database deploy together.
+3. [Discord bot](./node-discord-bot) stays connected on an always on server and gives you useful logs when you test its commands.
+4. [Replace a Zap](./node-replace-a-zap) receives lead requests and sends a scheduled digest from the same saved data.
+5. [Event tickets](./node-nextjs-postgres-event-tickets) lets you reserve tickets through a server rendered Next.js app, with optional Stripe test checkout.
+6. [AI research queue](./python-fastapi-postgres-ai-research-queue) keeps long AI research jobs moving and resumes unfinished work after a crash.
+7. [Private sales analytics MCP](./node-express-sqlite-mcp-orders) gives your headless agent read only sales tools protected by a Machine credential.
+8. [OAuth MCP task inbox](./node-express-sqlite-oauth-mcp-task-list) shows how to deploy a remote MCP server for multiple users with visitor OAuth and no OAuth code.
+9. [Support dashboard](./python-streamlit-support-dashboard) gives coworkers a private dashboard without adding login code to the app.
 
 ## Start with your language
 
-1. [Node Express API](./node-express-api) gets an ordinary Express app online and ready for requests.
-2. [Python FastAPI API](./python-fastapi-api) lets you try validation and FastAPI's interactive API docs.
-3. [Go API](./go-api) deploys a standard `net/http` server from source.
-4. [Ruby Sinatra API](./ruby-sinatra-api) takes a familiar Sinatra app straight to a live URL.
-5. [PHP PostgreSQL guestbook](./php-postgres-guestbook) saves guestbook entries from one PHP file.
-6. [Rust Axum API](./rust-axum-api) compiles and runs an Axum app without asking you to ship a binary.
-7. [Bun Hono API](./bun-hono-api) gives you a live Hono API and confirms that Bun is running it.
-8. [HTML portfolio site](./html-portfolio-site) puts a plain folder of HTML and CSS online.
+1. [Node Express SQLite guestbook](./node-express-sqlite-guestbook) puts a small Node.js guestbook online and keeps its SQLite data through another deployment.
+2. [Node Express API](./node-express-api) gets an ordinary Express app online and ready for requests.
+3. [Python FastAPI API](./python-fastapi-api) lets you try validation and FastAPI's interactive API docs.
+4. [Go API](./go-api) deploys a standard `net/http` server from source.
+5. [Ruby Sinatra API](./ruby-sinatra-api) takes a familiar Sinatra app straight to a live URL.
+6. [PHP PostgreSQL guestbook](./php-postgres-guestbook) saves guestbook entries from one PHP file.
+7. [Rust Axum API](./rust-axum-api) compiles and runs an Axum app without asking you to ship a binary.
+8. [Bun Hono API](./bun-hono-api) gives you a live Hono API and confirms that Bun is running it.
+9. [HTML portfolio site](./html-portfolio-site) puts a plain folder of HTML and CSS online.
 
 ## Websites, apps, and APIs
 
@@ -90,9 +92,8 @@ Complete any required setup on each Service's **Environment** page and follow th
 
 ## Persistent storage and SQLite
 
-1. [Node Express SQLite guestbook](./node-express-sqlite-guestbook) keeps every signed note in SQLite through restarts and new deployments.
-2. [Receipt box](./node-sqlite-uploads-receipt-box) keeps uploaded receipt images and their SQLite records together through another deployment.
-3. [PDF invoice generator](./python-pdf-invoice-generator) turns line items into a finished invoice and keeps recent PDFs ready to download.
+1. [Receipt box](./node-sqlite-uploads-receipt-box) keeps uploaded receipt images and their SQLite records together through another deployment.
+2. [PDF invoice generator](./python-pdf-invoice-generator) turns line items into a finished invoice and keeps recent PDFs ready to download.
 
 ## Coworker and mixed access apps
 
