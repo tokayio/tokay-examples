@@ -1,8 +1,8 @@
 # Node Express SQLite guestbook
 
-A guestbook lets visitors sign with their name and a note, then keeps every entry through refreshes, restarts, and new deployments. Tokay runs it as one Web Service and keeps its SQLite file safe between deployments.
+A guestbook lets visitors sign with their name and a note, then keeps every entry through refreshes, restarts, and new deployments. Tokay runs it as one Web Service.
 
-Deploying to Tokay for the first time? Start here. There are no secrets to set and no database to create, so the guestbook is online in a few minutes. Then it shows you something many hosts get wrong. On those hosts each deploy starts from a fresh disk and a SQLite file goes with it. Here your notes are still there after a redeploy.
+It needs no secrets and no database to create, and it shows what many hosts get wrong. On those hosts each deploy starts from a fresh disk and a SQLite file goes with it. This is the app our [quick start](https://tokay.io/getting-started/quick-start) deploys.
 
 ## Guide and download
 
@@ -15,7 +15,7 @@ The page opens with a welcome note from Tokay and a form for your name and note.
 
 Press **Sign the book** and your message appears at the top with its author and time. The entry count updates with it.
 
-The last line of the page says when this version started and how many saved notes it found. After a new deployment, that line is where you watch your data come through.
+The last line of the page says when this version started and how many saved notes it found.
 
 Leave either field blank and the page asks you to fill in both without losing what you already typed.
 
