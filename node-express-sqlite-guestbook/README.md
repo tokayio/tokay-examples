@@ -2,7 +2,7 @@
 
 A guestbook lets visitors sign with their name and a note, then keeps every entry through refreshes, restarts, and new deployments. Tokay runs it as one Web Service and keeps its SQLite file safe between deployments.
 
-The page, the form, and the storage live in one small `server.js` file, so you can read the whole app in a few minutes. Start here when you want to understand a complete app before moving to a framework or managed database.
+Deploying to Tokay for the first time? Start here. There are no secrets to set and no database to create, so the guestbook is online in a few minutes. Then it shows you something many hosts get wrong. On those hosts each deploy starts from a fresh disk and a SQLite file goes with it. Here your notes are still there after a redeploy.
 
 ## Guide and download
 
@@ -45,10 +45,12 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 ## Try it
 
 1. Sign the book with your name and a note.
-2. Deploy the same code again from the Service page, or ask your assistant to redeploy it.
+2. Choose **Redeploy** on the Service page, or ask your assistant to redeploy it.
 3. Open the live URL. The start time on the last line is new, and your note is still at the top.
 
 ## How it works
+
+The page, the form, and the storage live in one small `server.js` file, and nothing in this folder is written for Tokay. There is no Dockerfile and no config file. Tokay reads `package.json`, recognizes an Express app, builds it, and gives it an HTTPS address.
 
 The server stores notes in a SQLite file under the persistent data directory Tokay supplies. The same file is available after the app restarts or you deploy new code.
 
