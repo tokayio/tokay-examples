@@ -50,7 +50,7 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 ## How it works
 
-The page, the form, and the storage live in one small `server.js` file, and nothing in this folder is written for Tokay. There is no Dockerfile and no config file. Tokay reads `package.json`, recognizes an Express app, builds it, and gives it an HTTPS address.
+The page, the form, and the storage live in one small `server.js` file, and nothing in this folder is written for Tokay. There is no Dockerfile and no config file. Tokay recognizes an Express app from `package.json`, builds it, and gives it an HTTPS address.
 
 The server stores notes in a SQLite file under the persistent data directory Tokay supplies. The same file is available after the app restarts or you deploy new code.
 
