@@ -2,7 +2,7 @@
 
 A guestbook lets visitors sign with their name and a note, then keeps every entry through refreshes, restarts, and new deployments. Tokay runs it as one Web Service.
 
-It needs no secrets and no database to create, and it shows what many hosts get wrong. On those hosts each deploy starts from a fresh disk and a SQLite file goes with it. This is the app our [quick start](https://tokay.io/getting-started/quick-start) deploys.
+It needs no secrets and no database to create, and it shows what many hosts get wrong. On those hosts each deploy starts from a fresh disk and a SQLite file goes with it. This is the app our [test drive](https://tokay.io/getting-started/test-drive) deploys.
 
 ## Guide and download
 

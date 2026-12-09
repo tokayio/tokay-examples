@@ -4,7 +4,7 @@ Pick the example closest to what you want to deploy. Every folder is a complete,
 
 Browse the full guides and downloads at [tokay.io/examples](https://tokay.io/examples) before you clone anything.
 
-New to Tokay? The [quick start](https://tokay.io/getting-started/quick-start) puts the [Node Express SQLite guestbook](./node-express-sqlite-guestbook) online in a few minutes and shows your note surviving a redeploy.
+New to Tokay? The [test drive](https://tokay.io/getting-started/test-drive) puts the [Node Express SQLite guestbook](./node-express-sqlite-guestbook) online in a few minutes and shows your note surviving a redeploy.
 
 Each README tells you what the app needs, which choices to make in Tokay, and what to try when the deployment is ready.
 
