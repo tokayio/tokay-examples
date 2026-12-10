@@ -4,7 +4,7 @@ Pick the example closest to what you want to deploy. Every folder is a complete,
 
 Browse the full guides and downloads at [tokay.io/examples](https://tokay.io/examples) before you clone anything.
 
-If this is your first time using Tokay, start with [Deploy me](./deploy-me). You will put a guestbook online, add a message, and prove that the message survives another deployment.
+New to Tokay? The [test drive](https://tokay.io/getting-started/test-drive) puts the [Node Express SQLite guestbook](./node-express-sqlite-guestbook) online in a few minutes and shows your note surviving a redeploy.
 
 Each README tells you what the app needs, which choices to make in Tokay, and what to try when the deployment is ready.
 
@@ -34,7 +34,7 @@ Complete any required setup on each Service's **Environment** page and follow th
 
 ## Featured examples
 
-1. [Deploy me](./deploy-me) puts a guestbook online and proves that its SQLite data survives another deployment.
+1. [Node Express SQLite guestbook](./node-express-sqlite-guestbook) puts a guestbook online and proves that its SQLite data survives another deployment.
 2. [Movie and show watchlist](./node-vite-react-express-postgres-watchlist) shows how a Vite client, Express server, and PostgreSQL database deploy together.
 3. [Discord bot](./node-discord-bot) stays connected on an always on server and gives you useful logs when you test its commands.
 4. [Replace a Zap](./node-replace-a-zap) receives lead requests and sends a scheduled digest from the same saved data.
@@ -46,7 +46,7 @@ Complete any required setup on each Service's **Environment** page and follow th
 
 ## Start with your language
 
-1. [Deploy me](./deploy-me) puts a small Node.js guestbook online and keeps its SQLite data through another deployment.
+1. [Node Express SQLite guestbook](./node-express-sqlite-guestbook) puts a small Node.js guestbook online and keeps its SQLite data through another deployment.
 2. [Node Express API](./node-express-api) gets an ordinary Express app online and ready for requests.
 3. [Python FastAPI API](./python-fastapi-api) lets you try validation and FastAPI's interactive API docs.
 4. [Go API](./go-api) deploys a standard `net/http` server from source.

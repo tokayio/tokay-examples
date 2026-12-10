@@ -9,7 +9,7 @@
     "Coworker and mixed access apps"
   ],
   "examples": [
-    "deploy-me",
+    "node-express-sqlite-guestbook",
     "node-express-api",
     "python-fastapi-api",
     "go-api",
@@ -46,7 +46,7 @@
     "node-internal-visitor-registration"
   ],
   "featured": [
-    "deploy-me",
+    "node-express-sqlite-guestbook",
     "node-vite-react-express-postgres-watchlist",
     "node-discord-bot",
     "node-replace-a-zap",
