@@ -53,7 +53,7 @@ The two sample receipt illustrations are original assets dedicated to CC0 1.0 Un
 
 The receipt row and uploaded image appear on the same page, making the stored record easy to verify. SQLite stores both under the same persistent root.
 
-The server checks file type and enforces a 3 MB limit before saving an upload. Tokay replicates the resulting data beyond the app and takes periodic offsite snapshots. Read [Files and persistent storage](https://tokay.io/docs/persistent-storage) for details.
+The server checks file type and enforces a 3 MB limit before saving an upload. Each receipt and its image are stored with triple redundancy across separate machines, including offsite copies. Read [Files and persistent storage](https://tokay.io/docs/persistent-storage) for details.
 
 ## Secrets
 

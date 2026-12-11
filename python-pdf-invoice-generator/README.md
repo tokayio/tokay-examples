@@ -51,7 +51,7 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 You keep control of the document design because the app builds an HTML invoice and WeasyPrint turns that exact markup into the PDF. Tokay includes the native Pango and Cairo libraries around your declared Python package.
 
-SQLite locks the counter while a PDF is created, then records the number only after the file is safely in place. Tokay preserves and replicates both the database and invoice directory. Read [Files and persistent storage](https://tokay.io/docs/persistent-storage) for the protection model.
+SQLite locks the counter while a PDF is created, then records the number only after the file is safely in place. The counter and every invoice PDF are stored with triple redundancy across separate machines, including offsite copies. Read [Files and persistent storage](https://tokay.io/docs/persistent-storage) for the protection model.
 
 ## Secrets
 
