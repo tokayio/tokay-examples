@@ -54,7 +54,7 @@ The page, the form, and the storage live in one small `server.js` file, and noth
 
 The server stores notes in a SQLite file under the persistent data directory Tokay supplies. The same file is available after the app restarts or you deploy new code.
 
-Tokay also replicates persistent data beyond the app and takes periodic offsite snapshots. Read [Files and persistent storage](https://tokay.io/docs/persistent-storage) when you want the storage details.
+Your notes are also stored with triple redundancy across separate machines, including offsite copies, so a failed machine doesn't lose them. Read [Files and persistent storage](https://tokay.io/docs/persistent-storage) when you want the storage details.
 
 ## Secrets
 
