@@ -2,7 +2,7 @@
 
 A Node.js guestbook built with Express and SQLite keeps every note through restarts and new deploys. Tokay runs it as one Web Service.
 
-The notes live in one SQLite file that Tokay keeps on persistent storage, so the guestbook needs no secrets and no separate database. Hosts with an ephemeral filesystem start every deploy from a fresh disk, and a SQLite file is lost with the old version. Our [test drive](https://tokay.io/getting-started/test-drive) deploys this guestbook.
+The notes live in one SQLite file on Tokay's persistent storage. You get a real database from a single file, with no database server to run and no secrets to manage. Our [test drive](https://tokay.io/getting-started/test-drive) deploys this guestbook.
 
 ## Guide and download
 
