@@ -1,6 +1,6 @@
 # Python Playwright price watcher
 
-A browser based price watcher reads a visible price, saves a full page screenshot, and alerts when the value changes or crosses your target. Tokay runs Chromium inside a Scheduled Job and keeps the history files between deployments.
+A Python Playwright script watches a price on a web page and saves a screenshot on every run. Tokay runs the script with Chromium as a Scheduled Job.
 
 The default check uses Tokay's public pricing page, so you can prove the browser and selector before choosing a product. After that, Config changes the URL and CSS selector without a code edit.
 
@@ -15,7 +15,7 @@ https://tokay.io/examples/downloads/python-playwright-price-watcher.zip.
 
 Each run opens the configured page in Chromium and reads the first element matching `WATCH_SELECTOR`.
 
-The script saves the parsed value to SQLite and replaces `last-price.png` with a current screenshot. Its run result names the browser version, observed price, previous price, and total history count.
+The script saves the parsed value to SQLite and replaces `last-price.png` with a current screenshot, and both files carry over between deploys. Its run result names the browser version, observed price, previous price, and total history count.
 
 A changed price creates an alert. Add `TARGET_PRICE` when you also want to know that a price moved down through a specific number.
 
@@ -39,7 +39,7 @@ Choose **Add code**, then **Git**. Create a repository, follow the Git setup com
 
 1. Choose **Run now** and read the observed price in the run result. Ask your assistant to download `last-price.png` if you want the screenshot.
 2. Note the history count in the run result and deploy the same code again.
-3. Run it once more. The screenshot is refreshed and the count grows in the preserved database.
+3. Choose **Run now** once more. The screenshot is refreshed and the count grows in the preserved database.
 
 ## Watch another price
 

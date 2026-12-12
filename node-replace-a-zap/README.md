@@ -1,6 +1,6 @@
 # Replace a Zap with Node.js
 
-A lead intake workflow accepts form submissions, routes urgent and event requests, rejects duplicates, and builds a daily digest with a JSON archive. Tokay runs the receiver as a Function and the digest as a Scheduled Job over one PostgreSQL database.
+A Node.js workflow routes incoming leads and sends a daily digest from PostgreSQL. Tokay runs the receiver as a Function and the digest as a Scheduled Job.
 
 Use this example when a visual automation has become important enough that you want its decisions in ordinary code. You can inspect each trigger, change the routing rule, and keep the resulting data in your own Project.
 
@@ -12,15 +12,13 @@ https://tokay.io/examples/downloads/node-replace-a-zap.zip.
 
 ## What it does
 
-Send a name, email, service, and optional notes to `/submit`. The response tells you whether the lead entered the `priority`, `events`, or `general` route.
-
-Repeat the same duplicate key and PostgreSQL keeps one lead while reporting the second request as a duplicate.
+Send a name, email, service, and optional notes to `/submit`. Urgent and event requests get their own routes, and repeats are caught as duplicates. The response tells you whether the lead entered the `priority`, `events`, or `general` route.
 
 When the digest runs, its result counts each route and lists the last 24 hours of requests. A complete JSON archive for every run stays in the Service's saved files, where your assistant can download it.
 
 ## Deploy with your AI assistant
 
-[Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy both candidates in one Project, connect both to the same `app` PostgreSQL database, schedule the digest for 8am in your timezone, and prove that one lead reaches the digest.
+[Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy both Services in one Project, connect both to the same `app` PostgreSQL database, schedule the digest for 8am in your timezone, and prove that one lead reaches the digest.
 
 Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) with [our agent instructions](https://app.tokay.io/llms.txt). Never put a Tokay token in this folder or in either deployed Service.
 
@@ -62,7 +60,7 @@ The `/submit` route receives the event, `routeLead` contains the workflow decisi
 
 The receiver honors `x-dedupe-key` or derives one from the payload. PostgreSQL increments a duplicate count instead of inserting the same lead twice. The digest reads the last 24 hours and writes its archive under Tokay's persistent data directory.
 
-When you move another workflow, add a route for its trigger and express the decision in code. Give it another Scheduled Job only when it truly needs a separate clock.
+When you move another workflow, add a route for its trigger and express the decision in code. Add another Scheduled Job only when that workflow runs on a different schedule.
 
 ## Secrets
 
@@ -70,7 +68,7 @@ When you move another workflow, add a route for its trigger and express the deci
 |---|---|---|
 | `ALERT_WEBHOOK_URL` | No | Delivers the digest to a Discord or Slack compatible webhook. Add it as a Project Secret on the digest only. |
 
-`DATABASE_URL` comes from the shared managed PostgreSQL resource. It is not a Project Secret.
+`DATABASE_URL` comes from the shared managed PostgreSQL resource. You do not set it as a Project Secret.
 
 ## Grow from here
 

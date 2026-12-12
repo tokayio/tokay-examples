@@ -2,7 +2,7 @@
 
 A small Express API returns its Node.js version, reports its health, and lets you list or add todos. Tokay gives it a live URL as one Web Service.
 
-This is the familiar Express shape many Node.js projects start with. You can deploy the ordinary server and `package.json` without teaching the app about Tokay.
+Many Node.js projects begin with this layout, one Express server file beside `package.json`. Tokay deploys those two files as they are, with nothing added for the platform.
 
 ## Guide and download
 
@@ -52,7 +52,7 @@ curl -X POST "$APP_URL/todos" \
 curl "$APP_URL/todos"
 ```
 
-Your new todo appears in the list. Deploy again and the three samples return because this starter deliberately keeps data in memory.
+Your new todo appears in the list. Deploy again and the list resets to its three samples, because this starter keeps todos in memory.
 
 ## How it works
 

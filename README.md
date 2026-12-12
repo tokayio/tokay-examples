@@ -68,9 +68,9 @@ Complete any required setup on each Service's **Environment** page and follow th
 ## AI apps and integrations
 
 1. [OpenRouter model chat](./node-openrouter-chat) lets you chat with a model chosen through Config while keeping the OpenRouter API key secret.
-2. [Kimi K3 chat](./node-kimi-k3-streaming-tool-chat) provides a Markdown conversation across multiple turns through Moonshot AI.
-3. [OpenAI chat](./node-openai-streaming-tool-chat) provides a Markdown conversation across multiple turns through OpenAI's Responses API.
-4. [Claude chat](./node-claude-streaming-tool-chat) provides a Markdown conversation across multiple turns through Anthropic's Messages API.
+2. [Kimi K3 chat](./node-kimi-k3-streaming-tool-chat) streams Markdown answers from Moonshot AI and keeps the whole thread for follow ups.
+3. [OpenAI chat](./node-openai-streaming-tool-chat) streams gpt-5-mini answers through OpenAI's Responses API and shows token totals beside each one.
+4. [Claude chat](./node-claude-streaming-tool-chat) streams Claude answers through Anthropic's Messages API and keeps the thread until you start a new chat.
 5. [Private sales analytics MCP](./node-express-sqlite-mcp-orders) gives your headless agent four read only tools over saved order data using a Machine credential.
 6. [OAuth MCP task inbox](./node-express-sqlite-oauth-mcp-task-list) gives every visitor a private task list through one remote MCP endpoint.
 7. [AI research queue](./python-fastapi-postgres-ai-research-queue) keeps the web app responsive while a Background Worker handles longer research jobs.
@@ -80,7 +80,7 @@ Complete any required setup on each Service's **Environment** page and follow th
 1. [Webhook inspector](./node-webhook-inspector) gives you a public endpoint and a clear record of each request and response.
 2. [Daily sales report](./python-postgres-daily-sales-report) creates a fresh report on a schedule and serves it from a small web viewer.
 3. [Uptime monitor](./python-uptime-monitor) checks sites on a schedule and alerts only when their status changes.
-4. [Playwright price watcher](./python-playwright-price-watcher) opens a real browser on a schedule and keeps the screenshot history.
+4. [Playwright price watcher](./python-playwright-price-watcher) opens a real browser on a schedule, keeps the price history, and saves a fresh screenshot each run.
 5. [Replace a Zap](./node-replace-a-zap) collects leads as they arrive and sends a digest later from the same data.
 
 ## Bots, workers, and realtime apps

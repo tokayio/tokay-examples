@@ -1,8 +1,8 @@
 # Node Express PostgreSQL task tracker
 
-A food truck launch board keeps permits, kitchen work, and marketing tasks moving in one place. Tokay runs the Express app as a Web Service with PostgreSQL, so every update survives the next deployment.
+A Node.js task tracker built with Express and PostgreSQL plans a food truck launch. Tokay runs the board as a Web Service with a managed database.
 
-This project shows the shape of an app that has grown beyond a starter API. You get a browser interface and JSON routes over the same validated data, with the database schema committed beside the server.
+Pick this example when your app has grown past a starter API. You get a browser board and a JSON API over the same validated data, with the database migration committed beside the server.
 
 ## Guide and download
 
@@ -17,7 +17,7 @@ The board opens with launch tasks grouped across permits, kitchen work, and mark
 
 Use **Every team**, **Every status**, or the search box to focus the list. Press **Move forward** to take a task from todo to doing, then to done.
 
-The form adds a dated task to one of the three teams. Tasks you create also get a **Remove** button, while the starting examples stay available as useful reference work.
+The form adds a dated task to one of the three teams. Tasks you create also get a **Remove** button. The starting tasks have none, so the board always has examples to work from.
 
 ## Deploy with your AI assistant
 
@@ -63,7 +63,7 @@ curl -X POST "$APP_URL/api/tasks" \
   -d '{"title":"Order compostable bowls","tag":"kitchen","dueDate":"2026-12-10","status":"todo"}'
 ```
 
-3. Refresh the board, then deploy again. Both changes remain because the page and API share PostgreSQL.
+3. Refresh the board to see the new task, then deploy again. Both changes survive because they are stored in PostgreSQL.
 
 ## How it works
 

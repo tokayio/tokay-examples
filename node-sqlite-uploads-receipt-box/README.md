@@ -1,8 +1,8 @@
 # Receipt box with SQLite and file uploads
 
-A receipt box keeps each uploaded image with its merchant, amount, category, and purchase date, then totals the selected month. Tokay runs it as one Web Service and preserves both the SQLite records and image files.
+A Node.js receipt box stores receipt images and their SQLite records and totals each month. Tokay runs it as one Web Service on persistent storage.
 
-This shape works well when your app naturally treats a small database and local uploads as one unit. You can keep that simple layout while Tokay gives the directory a durable home.
+The database and the uploads sit side by side in one directory, the way a small app usually starts. Tokay keeps that directory through restarts and deploys, so the images need no separate object storage service.
 
 ## Guide and download
 
@@ -45,13 +45,13 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 1. Add a receipt with your own image and open its thumbnail at full size.
 2. Note the monthly total, then deploy the same code again.
-3. Return to that month. The record, total, and uploaded image remain together.
+3. Return to that month. The record, total, and uploaded image are all still there.
 
 The two sample receipt illustrations are original assets dedicated to CC0 1.0 Universal.
 
 ## How it works
 
-The receipt row and uploaded image appear on the same page, making the stored record easy to verify. SQLite stores both under the same persistent root.
+The server keeps the SQLite database and an `uploads` folder of images inside `TOKAY_DATA_DIR`, the persistent directory Tokay supplies. Each receipt card shows the record beside its image, so you can check both at a glance.
 
 The server checks file type and enforces a 3 MB limit before saving an upload. Each receipt and its image are stored with triple redundancy across separate machines, including offsite copies. Read [Files and persistent storage](https://tokay.io/docs/persistent-storage) for details.
 

@@ -1,6 +1,6 @@
 # Private sales analytics MCP server
 
-A sales analytics MCP server lets your AI agent summarize revenue, find customers, inspect recent orders, and rank products without opening the whole database. Tokay runs it as one Web Service with durable SQLite storage and optional Machine access.
+A Node.js MCP server gives your AI agent read only sales tools over a SQLite order history. Tokay runs it as one Web Service you can make private.
 
 Use this pattern when your automation needs a revocable identity instead of a person's login. The tool boundary keeps every request read only and limits the amount of order data returned.
 
@@ -23,7 +23,7 @@ You can test the endpoint while the Service is Public, then protect it with a To
 
 [Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy the MCP server, make it private, create a Machine and credential, call `sales_summary`, and prove that the order history survives another deployment.
 
-This example uses two MCP connections. Tokay MCP is how your assistant deploys it. The sales tools are a separate MCP server, and callers reach them with the Machine credential.
+This example uses two MCP connections. Your assistant deploys the server through Tokay MCP. The sales tools are a separate MCP server, and callers reach them with the Machine credential.
 
 Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) with [our agent instructions](https://app.tokay.io/llms.txt). Never put a Tokay token in this folder or in the deployed app.
 
@@ -54,12 +54,12 @@ If you want to test the tools without a model, use the MCP Inspector command sho
 1. On the Service page, open the **Access** tab. Under **Who can open it**, choose **New Machine**, name it `claude-orders`, and choose **Create Machine**.
 2. Tokay allows the Machine on this Service and shows its first token. Copy the full value now because Tokay shows it once.
 3. Beside the Service name, switch **Public** to **Private**.
-4. Run the private Claude Code command shown on the app's landing page. Replace `<machine-credential>` with the token you just copied.
+4. Run the private Claude Code command shown on the app's landing page. Replace `<machine-credential>` with the token you copied.
 5. Ask Claude `What sold best in the last 30 days?` Then open **Access** in the sidebar and choose **Who went where** to see the Machine and credential used.
 
-This Machine credential only lets a program call the private app. It cannot deploy code or manage Tokay.
+This Machine credential only lets a program call the private app. The credential cannot deploy code or manage Tokay.
 
-The Machine represents your automation, not a person. You can revoke its credential without changing any human account. Claude Code and other MCP clients that accept bearer headers can use it directly.
+The Machine represents your automation, not a person. You can revoke its credential without changing any human account. Claude Code and other MCP clients that accept bearer headers can use the credential directly.
 
 ## Rotate credentials without replacing the Machine
 
@@ -69,7 +69,7 @@ You can replace a credential without creating another Machine or splitting its a
 2. Update your MCP client to use the new value, then call `sales_summary` again.
 3. Revoke the original credential.
 4. Confirm the old value is denied while `claude-code-2` still works.
-5. Open **Who went where**. Both calls remain under `claude-orders`, and each one names the credential used.
+5. Open **Who went where**. Both calls appear under `claude-orders`, and each one names the credential used.
 
 ## Try it
 
@@ -85,7 +85,7 @@ The app adds its fictional order history only when the SQLite database is empty.
 
 ## Secrets
 
-You do not need a Project Secret. Private access uses a Machine credential allowed on the Service, while Public smoke tests need no credential.
+You do not need a Project Secret. Private access uses a Machine credential allowed on the Service, and you can test the Service without a credential while it is Public.
 
 ## Grow from here
 

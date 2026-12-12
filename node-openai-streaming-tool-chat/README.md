@@ -1,8 +1,8 @@
 # Node OpenAI streaming chat
 
-An OpenAI chat page streams answers from `gpt-5-mini`, renders safe Markdown, and keeps follow up questions grounded in the current thread. Tokay hosts it as one Web Service and keeps your OpenAI API key out of the browser.
+A Node.js chat page streams `gpt-5-mini` answers through the OpenAI Responses API. Tokay hosts it as one Web Service, with your key kept on the server.
 
-This is a compact example of the Responses API in a real interface. The browser owns the visible conversation, while the server owns provider access and streaming.
+The browser owns the visible conversation, while the server owns provider access and streaming. Follow up questions carry the current thread, and model Markdown renders safely.
 
 ## Guide and download
 
@@ -17,7 +17,7 @@ The page opens with a trip planning prompt ready to send or rewrite.
 
 OpenAI's answer streams into the conversation and formats lists, links, tables, and code. Your next message includes the earlier exchange, so you can ask for a revision without starting over.
 
-Every answer keeps its elapsed time and token totals beside it. Cached input appears there when the API reports it, and **New chat** resets the thread.
+Elapsed time and token totals stay beside every answer. Cached input appears there when the API reports cached tokens, and **New chat** resets the thread.
 
 ## Deploy with your AI assistant
 

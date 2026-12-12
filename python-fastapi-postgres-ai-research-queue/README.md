@@ -1,8 +1,8 @@
 # Python FastAPI PostgreSQL AI research queue
 
-A research queue turns a question into saved evidence notes and a finished brief while the browser watches each step. Tokay runs the FastAPI page and Background Worker together, and PostgreSQL lets interrupted jobs resume from their latest checkpoint.
+A Python AI research queue built with FastAPI and PostgreSQL turns a question into evidence notes and a brief. Tokay runs a Web Service and Background Worker.
 
-You can prove the queue and recovery path without paying for a model. Three bundled documents drive the default demo, and an optional Anthropic key upgrades the same workflow to model generated notes and synthesis.
+Each job saves a checkpoint in PostgreSQL after every step, so an interrupted job resumes where it stopped. You can prove the queue and recovery path without paying for a model. Three bundled documents drive the default demo, and an optional Anthropic key upgrades the same workflow to model generated notes and synthesis.
 
 ## Guide and download
 
@@ -13,7 +13,7 @@ https://tokay.io/examples/downloads/python-fastapi-postgres-ai-research-queue.zi
 
 ## What it does
 
-The page starts with a completed heat pump brief so you can see the shape of a finished result.
+The page starts with a completed heat pump brief so you can see what a finished result looks like.
 
 Enter a research question and press **Start research**. The job moves through reading documents, building evidence notes, drafting the synthesis, and saving the result while the page updates live.
 
@@ -23,7 +23,7 @@ Check **Restart the worker once during this job** to watch recovery happen on pu
 
 [Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy exactly one Web Service and one Background Worker, connect both to the same `app` PostgreSQL database, and verify that only the Web Service owns the Alembic migration.
 
-For real model synthesis, ask your assistant to set `ANTHROPIC_API_KEY` as a shared Project Secret too. It asks you for the key. Never put the key in this folder.
+For real model synthesis, ask your assistant to set `ANTHROPIC_API_KEY` as a shared Project Secret too. Your assistant asks you for the key. Never put the key in this folder.
 
 Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) with [our agent instructions](https://app.tokay.io/llms.txt). Never put a Tokay token in this folder or in the deployed app.
 
@@ -33,7 +33,7 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 2. Upload this whole folder and choose **Analyze**. Tokay detects exactly one Web Service in `web` and one Background Worker in `worker`.
 3. Both Services start included. Choose one Project, then choose **Go live with 2 services**.
 4. Open each Service's **Environment** page. Under **From your databases**, find `DATABASE_URL`, choose **Confirm database**, keep `app`, then choose **Confirm**. Do this for both Services so the page and worker use the same jobs and checkpoints.
-5. Check that only the Web Service shows the Alembic migration. This keeps the database change from running twice.
+5. Check that only the Web Service shows the Alembic migration, so the database change never runs twice.
 6. Continue the deployment and choose **Go live** if prompted. When the Web Service is live, open the research queue from its URL.
 
 ## Push with Git
@@ -48,17 +48,17 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 1. Submit the provided heat pump question and wait for its four steps to finish.
 2. Run it again with **Restart the worker once during this job** checked. Confirm that a later attempt resumes after step two.
-3. Deploy both Services again. The completed briefs and recovery evidence remain in PostgreSQL.
+3. Deploy both Services again. The completed briefs and recovery evidence are still in PostgreSQL.
 
 ## Add real model synthesis
 
-Open the Background Worker's **Environment** page and find `ANTHROPIC_API_KEY` under **From your code**. Choose **Set value**, paste your key, and save it. Deploy the Background Worker again.
+Open the Background Worker's **Environment** page and find `ANTHROPIC_API_KEY` under **From your code**. Choose **Set value**, paste your key, and save. Tokay redeploys the Background Worker with the key.
 
 New jobs now call Anthropic once for each bundled document and once for the final synthesis. The result badge changes to **Anthropic**. The page keeps showing saved progress while those model calls run.
 
 ## How it works
 
-You avoid competing schema changes because the Web Service owns the Alembic migration for both processes. The Background Worker connects to those tables without trying to apply it again.
+You avoid competing schema changes because the Web Service owns the Alembic migration for both processes. The Background Worker uses those tables without running the migration again.
 
 Each claimed job has a short lease that the worker renews while saving progress. If the process disappears, the lease expires and another worker continues from the checkpoint. `FOR UPDATE SKIP LOCKED` prevents two live workers from claiming the same job.
 

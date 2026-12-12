@@ -1,8 +1,8 @@
 # Node webhook inspector
 
-A webhook inspector accepts test events, labels familiar payloads, verifies optional signatures, and returns a compact receipt to the sender. Tokay runs it as a Function and keeps each request beside its response, duration, and logs.
+A Node.js webhook inspector labels test events and verifies optional HMAC signatures. Tokay runs it as a Function and records every request and response.
 
-Use it when you are connecting a provider and need to understand the actual bytes reaching your code before you build the full workflow. You can begin with unsigned samples, then require HMAC signatures when the sender is ready.
+Use this example when you are connecting a provider and need to understand the actual bytes reaching your code before you build the full workflow. You can begin with unsigned samples, then require HMAC signatures when the sender is ready.
 
 ## Guide and download
 
@@ -16,7 +16,7 @@ Press **Send test event** and the request appears under **Requests** with the Fu
 
 Send a payload containing an email and message and the handler labels it `form lead`. An `order.created` event receives `new order`, while anything else receives `general`.
 
-Once `WEBHOOK_SECRET` is set, unsigned or invalid requests receive `401`. Generic SHA256 headers and Stripe style timestamped signatures are both accepted.
+Set `WEBHOOK_SECRET` later and the handler checks signatures too.
 
 ## Deploy with your AI assistant
 
@@ -56,7 +56,7 @@ curl -X POST "$FUNCTION_URL/hooks/forms" \
 
 ## Turn on signature checks
 
-When you are ready to reject unsigned requests, open the Function's **Environment** page and find `WEBHOOK_SECRET` under **From your code**. Choose **Set value**, save the secret, and deploy again.
+When you are ready to reject unsigned requests, open the Function's **Environment** page and find `WEBHOOK_SECRET` under **From your code**. Choose **Set value** and save the secret. Tokay then redeploys the Function.
 
 Generic senders can put the lowercase HMAC SHA256 digest in `x-webhook-signature`, with or without the `sha256=` prefix. Stripe style signatures with `t` and `v1` fields work too.
 
@@ -66,7 +66,7 @@ Unsigned or invalid requests now return 401. **Send test event** is unsigned, so
 
 You can inspect signatures correctly because Express keeps the raw body instead of parsing and rebuilding it first. The handler checks the optional secret, applies one small tagging rule, and returns its receipt.
 
-Tokay puts the public Function URL and request history around that code. You get a debugging surface without adding an event dashboard to the project.
+Tokay puts the public Function URL and request history around that code. You can inspect every delivery without adding an event dashboard to the project.
 
 ## Secrets
 

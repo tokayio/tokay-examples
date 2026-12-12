@@ -1,6 +1,6 @@
 # PHP PostgreSQL guestbook
 
-A PHP guestbook collects names and notes, shows every message with its time, and keeps them through new deployments. Tokay runs the page as one Web Service with a managed PostgreSQL database.
+A PHP guestbook saves names and notes in PostgreSQL and shows every message with its time. Tokay runs it as a Web Service with managed PostgreSQL.
 
 Start here when you want saved data without bringing in a full PHP framework. The page, form handling, and database queries all live in `index.php`, so you can follow the complete request in one place.
 
@@ -54,7 +54,7 @@ The guestbook is ready to deploy with `app` selected. Tokay creates the database
 
 1. Sign the book and refresh the page to confirm your note is still there.
 2. Change a piece of page copy, then deploy again.
-3. Open the updated page. Your note is still there because PostgreSQL lives beyond the app release.
+3. Open the updated page. Your note is still there because PostgreSQL keeps your data apart from each new version of the app.
 
 ## How it works
 

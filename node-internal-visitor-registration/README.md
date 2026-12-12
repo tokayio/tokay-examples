@@ -1,8 +1,8 @@
 # Node internal visitor registration
 
-A visitor desk gives staff a private arrival list while guests use one public form to register their name, host, and arrival time. Tokay runs both views as one Web Service and opens only the exact guest path.
+A Node.js visitor app keeps the staff list private and opens one public form for guests. Tokay runs it as one Web Service and controls who reaches each path.
 
-Use this shape when most of an internal app should require sign in but one narrow action belongs to the public. Your server keeps its normal routes while Tokay enforces the boundary before requests arrive.
+Use this example when most of an internal app needs sign in but one narrow action belongs to the public. Your server keeps its normal routes, and Tokay checks access before a request reaches them.
 
 ## Guide and download
 
@@ -21,7 +21,7 @@ Every public submission appears on the staff page with **Guest link** as its sou
 
 ## Deploy with your AI assistant
 
-[Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy the app, make the Service Private for your staff, open the exact public path `/submit`, and prove that a guest registration survives another deployment.
+[Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy the app, make the Service Private for your staff, open `/submit` to guests for `GET` and `POST`, and prove that a guest registration survives another deployment.
 
 Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) with [our agent instructions](https://app.tokay.io/llms.txt). Never put a Tokay token in this folder or in the deployed app.
 
@@ -45,9 +45,9 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 1. Make the Service **Private** with the switch beside its name.
 2. Open the **Access** tab. Under **Who can open it**, add each staff email or your company email domain.
-3. Under **Open without sign-in**, add the path `/submit`.
+3. Under **Public routes**, choose **Add a public route**. Enter `/submit` as the **Path**, tick **GET** and **POST**, and choose **Add**.
 
-Use the exact path `/submit`. The rule `/submit/*` covers paths below it but does not include the form itself.
+Guests need both methods, `GET` to load the form and `POST` to send it. Use the exact path `/submit`. A `/submit/*` route covers paths below it but not the form itself.
 
 ## Try it
 
@@ -55,19 +55,17 @@ Use the exact path `/submit`. The rule `/submit/*` covers paths below it but doe
 2. Register a visit and check the confirmation page.
 3. Sign in to the root, find the **Guest link** entry, then deploy again. The registration is still in the staff history.
 
-Anyone can reach `/submit` without signing in. The app itself accepts only `GET` and `POST` there and answers every other method with `405`.
-
 ## How it works
 
 You can safely expose the form because the server validates every field, limits dates, and assigns **Guest link** itself. The public request cannot choose another source.
 
 SQLite keeps the history through deployments and restarts. A few fictional visits appear only when the database is empty. Read [Files and persistent storage](https://tokay.io/docs/persistent-storage) to see how Tokay protects the file.
 
-Tokay checks who is signed in before a request reaches Express. The public endpoint covers only `/submit`, while `/`, `/health`, and every other path remain Private.
+Tokay checks who is signed in before a request reaches Express. The public route covers only `GET` and `POST` on `/submit`, while `/`, `/health`, and every other path stay Private.
 
 ## Secrets
 
-There are no application secrets. Service access and the path open without sign-in are Tokay settings.
+There are no application secrets. Who can open the app and the public `/submit` route are both settings on the Service's **Access** tab.
 
 ## Grow from here
 

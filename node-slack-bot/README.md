@@ -1,8 +1,8 @@
 # Node Slack bot
 
-A Slack standup bot posts team updates, explains its commands when mentioned, and reports how long its current connection has been open. Tokay keeps it connected as one Background Worker.
+A Node.js Slack bot posts standup updates over Socket Mode and needs no public URL. Tokay runs it as one Background Worker that stays connected.
 
-This project fits a workplace bot that listens over Slack Socket Mode instead of exposing a public endpoint. Tokay runs the long lived process and keeps the connection logs close to its Secrets.
+Socket Mode delivers mentions and slash commands over an outbound connection, so there is no endpoint to publish. Tokay keeps that long lived process running and shows its connection logs beside the Service.
 
 ## Guide and download
 
@@ -19,7 +19,7 @@ Use `/botuptime` for a private response showing the age of the current Socket Mo
 
 ## Create the Slack app
 
-Create and install the Slack app before deploying the bot. This usually takes about two minutes.
+Create and install the Slack app before deploying the bot. Setup usually takes about two minutes.
 
 1. Open [Your Apps](https://api.slack.com/apps) and choose **Create New App**.
 2. Choose **From an app manifest**, select your workspace, and paste this repository's `manifest.json` into the JSON editor.
@@ -64,7 +64,7 @@ After saving both Slack tokens, continue the deployment and choose **Go live** i
 
 1. Invite `@Standup Pocket` to a test channel and mention it for help.
 2. Enter `/standup Shipped the export flow and reviewing production logs next`.
-3. Run `/botuptime`, restart the Worker, then run it again. The shorter age proves the new process reconnected.
+3. Run `/botuptime`, restart the Worker, then run `/botuptime` again. The shorter age proves the new process reconnected.
 
 ## What failure looks like
 

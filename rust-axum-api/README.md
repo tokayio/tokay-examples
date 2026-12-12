@@ -1,8 +1,8 @@
 # Rust Axum API
 
-An Axum todo API exposes health, runtime, list, and create routes from a compact Rust project. Tokay builds the source and serves it at a live URL as one Web Service.
+A Rust Axum todo API exposes health, runtime, list, and create routes. Tokay builds the Cargo project and serves it at a live URL as one Web Service.
 
-This example deploys a Tokio and Axum Service from the same Cargo files used locally. Tokay builds the Cargo project in release mode, supplies `PORT`, and starts the Axum server.
+Bring the same `Cargo.toml` and source you build locally. There is no Linux binary to cross compile or upload, because Tokay builds the project in release mode.
 
 ## Guide and download
 
@@ -51,11 +51,11 @@ curl -X POST "$APP_URL/todos" \
 curl "$APP_URL/todos"
 ```
 
-The list now contains your title. A later deployment starts from the samples again, which makes the boundary between process memory and durable storage easy to see.
+The list now contains your title. A later deploy starts from the samples again, because the list lives in process memory.
 
 ## How it works
 
-You only bring the Cargo project. Tokay compiles the release, supplies `PORT`, and starts the Axum listener while your Tokio and Serde code is unchanged.
+Tokay compiles the release build, supplies `PORT`, and starts the Axum listener. Your Tokio and Serde code runs unchanged.
 
 ## Secrets
 

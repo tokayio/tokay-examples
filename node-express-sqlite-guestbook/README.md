@@ -1,8 +1,8 @@
 # Node Express SQLite guestbook
 
-A guestbook lets visitors sign with their name and a note, then keeps every entry through refreshes, restarts, and new deployments. Tokay runs it as one Web Service.
+A Node.js guestbook built with Express and SQLite keeps every note through restarts and new deploys. Tokay runs it as one Web Service.
 
-It needs no secrets and no database to create, and it shows what many hosts get wrong. On those hosts each deploy starts from a fresh disk and a SQLite file goes with it. This is the app our [test drive](https://tokay.io/getting-started/test-drive) deploys.
+The notes live in one SQLite file that Tokay keeps on persistent storage, so the guestbook needs no secrets and no separate database. Hosts with an ephemeral filesystem start every deploy from a fresh disk, and a SQLite file is lost with the old version. Our [test drive](https://tokay.io/getting-started/test-drive) deploys this guestbook.
 
 ## Guide and download
 
@@ -52,13 +52,13 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 The page, the form, and the storage live in one small `server.js` file, and nothing in this folder is written for Tokay. There is no Dockerfile and no config file. Tokay recognizes an Express app from `package.json`, builds it, and gives it an HTTPS address.
 
-The server stores notes in a SQLite file under the persistent data directory Tokay supplies. The same file is available after the app restarts or you deploy new code.
+The server stores notes in a SQLite file inside `TOKAY_DATA_DIR`, the persistent directory Tokay supplies. The same file is there after the app restarts or you deploy new code.
 
 Your notes are also stored with triple redundancy across separate machines, including offsite copies, so a failed machine doesn't lose them. Read [Files and persistent storage](https://tokay.io/docs/persistent-storage) when you want the storage details.
 
 ## Secrets
 
-This guestbook has no secret to configure. Tokay gives the app a persistent directory for its SQLite file.
+You have nothing to set, because the only value the guestbook reads is `TOKAY_DATA_DIR`, which Tokay supplies.
 
 ## Grow from here
 

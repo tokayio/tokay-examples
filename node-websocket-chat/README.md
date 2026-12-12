@@ -1,8 +1,8 @@
 # Node WebSocket chat
 
-A room chat sends messages and presence updates instantly across `general`, `music`, and `games`, then reconnects open tabs after a deployment. Tokay runs the Express and WebSocket server together as one Web Service.
+A Node.js WebSocket chat sends messages and presence updates live across three rooms. Tokay runs the Express and WebSocket server as one Web Service.
 
-Use it when your app needs long lived connections and shared process state instead of isolated HTTP requests. Recent messages deliberately stay in memory, which makes a restart easy to observe.
+Use this example when your app needs long lived connections and shared process state. Open tabs reconnect on their own after a deploy, and recent messages live in memory so you can see the restart.
 
 ## Guide and download
 
@@ -12,7 +12,7 @@ https://tokay.io/examples/downloads/node-websocket-chat.zip.
 
 ## What it does
 
-Enter your name, choose a room, and send a message from the composer. Everyone currently in that room sees it with your name and time.
+Enter your name, choose `general`, `music`, or `games`, and send a message from the composer. Everyone currently in that room sees it with your name and time.
 
 **Here now** tracks connected people and the longest open connection. Join and leave notices appear in the conversation as tabs move between rooms or close.
 
@@ -44,13 +44,7 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 1. Open two tabs with different names and join `#music` in both.
 2. Send a message from one tab, then close the other and watch **Here now** update.
-3. Leave the first tab open while you deploy again. It shows **Reconnecting** and returns to `#music` when the new process is ready.
-
-## Deploy while connected
-
-Change some page copy or deploy the same app again. Each open tab shows **Reconnecting** and returns to the same room when the new version is ready.
-
-Recent messages disappear because this example keeps only session memory. Add Redis or a database when messages need to survive a deployment.
+3. Leave the first tab open while you deploy again. The tab shows **Reconnecting**, returns to `#music` when the new process is ready, and starts with an empty history because messages live in memory.
 
 ## How it works
 
