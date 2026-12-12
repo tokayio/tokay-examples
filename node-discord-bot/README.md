@@ -1,8 +1,8 @@
 # Node Discord bot
 
-A Discord bot answers uptime questions, rolls familiar dice, and gives playful `8ball` replies inside a server you manage. Tokay keeps its outbound Discord connection running as a Background Worker with logs beside the Service.
+A Node.js Discord bot answers slash commands for uptime, dice rolls, and `8ball` replies. Tokay keeps it connected as a Background Worker.
 
-This is the useful shape for a bot that waits on a provider connection instead of serving a web page. You bring a Discord bot token, and Tokay keeps the process alive and makes connection failures visible.
+A Discord bot holds one connection open to Discord and serves no web page, which is the job a Background Worker does. You bring a bot token, and Tokay keeps the process running, restarts the bot when it stops, and shows connection failures in **Logs**.
 
 ## Guide and download
 
@@ -71,7 +71,7 @@ If the token is wrong, **Logs** shows a direct Discord login error. Tokay restar
 
 You do not need a public callback URL because `discord.js` opens one outbound gateway connection. The ready event registers the commands for every installed server.
 
-Tokay sends shutdown signals during a deployment, and the bot closes its Discord client cleanly. Reconnects, errors, and command registration remain visible in **Logs** when you need to trace a problem.
+Tokay sends shutdown signals during a deployment, and the bot closes its Discord client cleanly. Reconnects, errors, and command registration all show in **Logs** when you need to trace a problem.
 
 ## Secrets
 

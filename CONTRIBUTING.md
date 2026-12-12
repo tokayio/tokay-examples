@@ -24,14 +24,18 @@ look like they require Tokay metadata.
 
 ## README contract
 
-Start with one `#` title. Follow it with a concrete description of the app and its
-real features. That first sentence becomes the site summary and search description,
-so it must make sense on its own. The next sentence should pair the app with Tokay and
-the customer facing service type.
+Start with one `#` title. Follow it with a concrete description of the app that names
+its language and framework. A framework people search for by name alone, such as
+Django or Laravel, can stand without its language. The site builds the page's search
+description and its `llms.txt` summary from the lede's opening sentences, up to 160
+characters, so the first sentence must make sense on its own. The next sentence pairs
+the app with Tokay and the customer facing service type. Keep those two sentences
+within 160 characters together, or the description loses the sentence that names
+Tokay.
 
-Use the next paragraph to explain the shape of the code and why it works well on
-Tokay. Write for someone deciding whether this example solves their problem. Lead
-with what they get, then explain the mechanism.
+Use the next paragraph to explain how the code is built and why it works well on
+Tokay. Write for someone deciding whether this example solves their problem. Lead with
+what they get, then explain the mechanism.
 
 Apps with a visible interface or several endpoints need a `## What it does` section.
 Guide the reader through the real interface and name the labels they will see. Keep
@@ -70,8 +74,10 @@ it and says your assistant asks you for it. Never tell readers to hand an assist
 Tokay token.
 
 Keep workload specific setup, ways to try the app, failure behavior, secrets, and
-growth paths. Use `## Try it` for a short proof with two or three steps. Do not repeat
-the same behavior in the lede, `## What it does`, and `## Try it`.
+growth paths. Saving a Config or Secret value redeploys the Services that use it, so
+never tell readers to deploy or restart after setting one on a live Service. Use
+`## Try it` for a short proof with two or three steps. Do not repeat the same behavior
+in the lede, `## What it does`, and `## Try it`.
 
 Use a Secrets table only when the app needs at least one real secret. Otherwise write
 one sentence that explains what Tokay supplies. Never add a table row that says
@@ -82,9 +88,10 @@ procedures from the rendered page. It also rejects a sentence repeated across th
 or more published example guides. Shared deployment procedures are exempt because
 they do not reach the site.
 
-Write as Tokay speaking to the reader. Use `you` and `we`. Keep the tone warm and the
-delivery firm. Do not use em dashes, semicolons, colons in prose, invented metaphors,
-or compound modifier hyphens. Periods close sentences.
+Write as Tokay speaking to the reader. Use `you` and `we`, never `it` for Tokay, and
+name the subject instead of opening a sentence with a bare `It` or `This`. Keep the
+tone warm and the delivery firm. Do not use em dashes, semicolons, colons in prose,
+invented metaphors, or compound modifier hyphens. Periods close sentences.
 
 Use `##` headings only. The generator deliberately rejects deeper headings, raw HTML,
 and unsupported Markdown instead of guessing how they should render.

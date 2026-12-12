@@ -1,8 +1,8 @@
 # Python FastAPI API
 
-A FastAPI todo service gives you generated API docs, request validation, a health check, and routes for listing or adding todos. Tokay runs it at a live URL as one Web Service.
+A Python FastAPI todo API comes with interactive docs, request validation, and a health check. Tokay runs it at a live URL as one Web Service.
 
-This example matches a normal FastAPI project. Tokay analyzes the source and `requirements.txt` to detect the FastAPI start command and dependencies.
+Bring `main.py` and `requirements.txt` exactly as you run them locally. Tokay analyzes both files to find the start command and install the dependencies.
 
 ## Guide and download
 
@@ -16,7 +16,7 @@ Open `/docs` to explore every route and send requests from FastAPI's interactive
 
 The todo list begins with three samples. Add a nonempty title and the API returns a new item. Empty or oversized titles are rejected before they reach the list.
 
-The root response shows the Python version. `/health` returns a compact liveness result.
+The root response shows the Python version. `/health` returns a short health check.
 
 ## Deploy with your AI assistant
 
@@ -52,7 +52,7 @@ curl -X POST "$APP_URL/todos" \
 curl "$APP_URL/todos"
 ```
 
-The response list now includes your todo. Restart or deploy again and the samples return because this small starter has no database.
+The response list now includes your todo. Restart or deploy again and the samples return, since todos live in the running Python process.
 
 ## How it works
 
@@ -60,7 +60,7 @@ FastAPI and Pydantic generate the API docs and validation from the route and mod
 
 ## Secrets
 
-This starter has no secrets. Every endpoint is ready to try after deployment.
+This starter reads no secrets. Every endpoint is ready to try once the Service is live.
 
 ## Grow from here
 

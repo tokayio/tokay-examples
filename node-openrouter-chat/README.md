@@ -1,8 +1,8 @@
 # Node OpenRouter configurable model chat
 
-A streaming chat page lets you hold a conversation with any model available through OpenRouter and change that model without editing the app. Tokay runs it as one Web Service while keeping the API key private and the model choice visible as Config.
+A Node.js chat page streams answers from any OpenRouter model you pick in Config. Tokay runs it as one Web Service and keeps your API key secret.
 
-This separation is useful when you want to compare providers or let a team choose the model without giving everyone access to its credential. The server reads both values at runtime and refuses to guess when either one is missing.
+With the model in Config and the key in a Secret, you can compare providers or let a teammate change the model without seeing the key. The server reads both values at runtime and refuses to guess when either one is missing.
 
 ## Guide and download
 
@@ -22,7 +22,7 @@ Each answer shows its response time and token use. When OpenRouter reports cache
 
 [Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy the chat.
 
-The running app needs your OpenRouter key and a model slug. Your assistant asks you for both. It stores the key as a shared Project Secret named `OPENROUTER_API_KEY` and the slug as shared Project Config named `OPENROUTER_MODEL`. Never put the key in this folder.
+The running app needs your OpenRouter key and a model slug. Your assistant asks you for both, then stores the key as a shared Project Secret named `OPENROUTER_API_KEY` and the slug as shared Project Config named `OPENROUTER_MODEL`. Never put the key in this folder.
 
 Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) with [our agent instructions](https://app.tokay.io/llms.txt). Never put a Tokay token in this folder or in the deployed app.
 
@@ -45,19 +45,19 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 1. Create a key on the [OpenRouter keys page](https://openrouter.ai/settings/keys).
 2. Choose a model from the [OpenRouter model list](https://openrouter.ai/models) and copy its full slug, such as `provider/model-name`.
 3. On the Service page, open **Environment** and find `OPENROUTER_API_KEY` under **From your code**. Choose **Set value**, paste the key, and save it. Leave **Keep it readable** unchecked so the key stays a Secret.
-4. Find `OPENROUTER_MODEL` and choose **Set value**. Paste the model slug, check **Keep it readable** so it is stored as Config, and save it.
+4. Find `OPENROUTER_MODEL` and choose **Set value**. Paste the model slug, check **Keep it readable** so the slug is stored as Config, and save.
 
 After saving the OpenRouter key and model, continue the deployment and choose **Go live** if prompted. The live URL at the top of the Service opens the chat.
 
 ## Try it
 
 1. Send the starting question, then ask a follow up that depends on the first answer.
-2. Change `OPENROUTER_MODEL` in Project Config and restart the Service.
+2. Change `OPENROUTER_MODEL` in Project Config. Tokay redeploys the chat with the new model.
 3. Start a new chat. The status line names the new model without exposing your API key.
 
 ## How it works
 
-You can switch models because the browser never calls a provider directly. It sends the full conversation to the Express server, which selects `OPENROUTER_MODEL` and streams the provider's answer back over SSE.
+You can switch models because the browser never calls a provider directly. The page sends the full conversation to the Express server, which selects `OPENROUTER_MODEL` and streams the provider's answer back over SSE.
 
 At startup, the server asks OpenRouter for the chosen model's context length. A stable session ID keeps the conversation with the same provider and gives eligible prompt caching a consistent key.
 

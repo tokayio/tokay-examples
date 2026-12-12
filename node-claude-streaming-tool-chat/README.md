@@ -1,8 +1,8 @@
 # Node Claude streaming chat
 
-A Claude chat page streams answers from `claude-sonnet-5-5`, preserves context for follow up questions, and renders model Markdown safely. Tokay runs the Node.js app as one Web Service with your Anthropic key stored as a Secret.
+A Node.js chat page streams `claude-sonnet-5-5` answers through Anthropic's Messages API. Tokay runs it as one Web Service and stores your key as a Secret.
 
-Use this project to follow Anthropic's Messages API from a browser conversation through the SDK stream and back. The interface stays useful while the private credential never reaches client code.
+Use this project to follow a conversation from the browser through the Anthropic SDK stream and back. Follow ups keep their context, Markdown renders safely, and the key never reaches the browser.
 
 ## Guide and download
 
@@ -45,13 +45,13 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 Create a key in the [Anthropic Console](https://console.anthropic.com/settings/keys). On the Service page, open **Environment** and find `ANTHROPIC_API_KEY` under **From your code**. Choose **Set value**, paste the Anthropic key, and save it as a Secret.
 
-After saving the Anthropic key, continue the deployment and choose **Go live** if prompted. Then open Claude from the Service URL.
+After saving the Anthropic key, continue the deployment and choose **Go live** if prompted. Then open the chat from the Service URL.
 
 ## Try it
 
 1. Send the provided question and watch Claude answer before the request finishes.
 2. Refer to one place from the response and ask for a different recommendation.
-3. Clear the chat and repeat that request. Claude now asks for the context it no longer has.
+3. Press **New chat** and repeat that request. Claude no longer has the earlier answer to refer to.
 
 ## How it works
 

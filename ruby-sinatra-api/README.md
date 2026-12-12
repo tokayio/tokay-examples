@@ -2,7 +2,7 @@
 
 A Sinatra API serves a small todo list with routes for health, runtime details, reads, and writes. Tokay runs the Ruby app with Puma as one Web Service.
 
-Choose this example when you want the shortest route from a Ruby file and Gemfile to a public API. Your app stays ordinary Sinatra code while Tokay handles its service setup.
+Pick this example for the shortest path from one Ruby file and a `Gemfile` to a public API. The routes are plain Sinatra, with nothing added for hosting.
 
 ## Guide and download
 
@@ -52,7 +52,7 @@ curl -X POST "$APP_URL/todos" \
 curl "$APP_URL/todos"
 ```
 
-You will find the new item in the second response. Deploy once more and the original three return because the example keeps its list in memory.
+The second response includes your new item. Deploy once more and the original three return, because Sinatra holds the list in memory.
 
 ## How it works
 

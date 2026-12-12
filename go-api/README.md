@@ -1,8 +1,8 @@
 # Go API
 
-A Go API built with `net/http` reports its runtime, answers health checks, and lets you list or add todos. Tokay compiles the source and runs the binary as one Web Service.
+A Go API built with `net/http` lists and adds todos and answers health checks. Tokay compiles the source and runs the binary as one Web Service.
 
-The project is intentionally close to what you would write for any Go host. You keep the standard library server and Tokay handles the build and live routing.
+The code is the standard library server you would write for any Go host, with no framework and no Dockerfile. Tokay compiles it for you, so there is no binary to build or upload.
 
 ## Guide and download
 
@@ -13,7 +13,7 @@ complete project at https://tokay.io/examples/downloads/go-api.zip.
 
 The root route tells you which Go runtime compiled the service.
 
-Fetch `/todos` to see three starting tasks. Post a JSON title and the API adds it with the next ID. Malformed JSON, unknown fields, and blank titles receive a helpful `400` response.
+Fetch `/todos` to see three starting tasks. Post a JSON title and the API adds it with the next ID. Malformed JSON, unknown fields, and blank titles receive a `400` response.
 
 Use `/health` when you need a simple check that the process is answering requests.
 
@@ -51,11 +51,11 @@ curl -X POST "$APP_URL/todos" \
 curl "$APP_URL/todos"
 ```
 
-The list includes the new title while this process is running. A fresh deployment resets it to the sample data because storage is deliberately outside this starter.
+The list includes the new title while this process is running. A new deploy resets the list to the samples, because the Go process holds todos in memory.
 
 ## How it works
 
-You do not need to ship a compiled artifact. Tokay detects the Go module from `go.mod`, builds `main.go`, supplies the port, and starts the program.
+Tokay detects the Go module from `go.mod`, builds `main.go`, supplies `PORT`, and starts the program.
 
 ## Secrets
 

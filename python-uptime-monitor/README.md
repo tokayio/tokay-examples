@@ -1,8 +1,8 @@
 # Python uptime monitor
 
-An uptime monitor checks one or more URLs, records status and latency, and alerts only when a site changes between up and down. Tokay runs the Python script as a Scheduled Job and preserves its SQLite history.
+A Python uptime monitor checks URLs on a schedule and alerts only when a site goes up or down. Tokay runs it as a Scheduled Job and keeps its SQLite history.
 
-Start with Google and Example Domain to see two healthy checks before pointing it at your own service. The script exits after each pass, which keeps its schedule and failures easy to inspect.
+By default the monitor checks Google and Example Domain, so you see two healthy results before you point it at your own site. The script exits after each pass, which keeps its schedule and failures easy to inspect.
 
 ## Guide and download
 
@@ -43,13 +43,11 @@ Choose **Add code**, then **Git**. Create a repository, follow the Git setup com
 
 Open the Service's **Environment** page and find `MONITOR_URLS` under **From your code**. Choose **Set value** and enter one URL or a comma separated list. If you leave off the scheme, the monitor uses `https`.
 
-The first check records the starting state. A later change writes an `ALERT` line, so healthy runs and an unchanged outage do not keep notifying you.
-
-To send that alert to Slack or Discord, add an incoming webhook as `ALERT_WEBHOOK_URL`. The run log still records the alert if delivery fails.
+To send alerts to Slack or Discord, add an incoming webhook as `ALERT_WEBHOOK_URL`. The run log still records the alert if delivery fails.
 
 ## How it works
 
-You get one alert per change because the script reads the last saved state before inserting the new result. It delivers a webhook only when those states differ, then exits normally.
+You get one alert per change because the script reads the last saved state before inserting the new result. The script sends a webhook only when those states differ, then exits normally.
 
 Tokay starts the next pass on schedule and keeps its run output. The SQLite file survives deployments and restarts. Read [Files and persistent storage](https://tokay.io/docs/persistent-storage) for the storage details.
 

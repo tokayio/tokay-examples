@@ -1,8 +1,8 @@
 # PDF statement generator with BullMQ and Redis
 
-A statement desk turns up to 200 customer balance rows into individual PDFs and one downloadable ZIP while showing live progress. Tokay runs the upload page and BullMQ worker separately over one managed Redis resource.
+A Node.js app built with Express and BullMQ turns a CSV of customer balances into PDF statements. Tokay runs a Web Service and Background Worker over Redis.
 
-This is the pattern to use when a request should start substantial work without making the visitor wait on one web process. Redis carries the queue, progress, CSV, and temporary PDFs between both Services.
+Use this pattern when a request starts heavy work and the visitor should not wait on one web process. Up to 200 rows become individual PDFs and one ZIP while the page shows live progress. Redis carries the queue, progress, CSV, and temporary PDFs between both Services.
 
 ## Guide and download
 
@@ -17,11 +17,9 @@ The page offers a 40 row sample CSV and accepts your own file with customer, ema
 
 Press **Generate statements** and the current batch counter advances as the Worker finishes each PDF. Completed names become individual download links, and **Download all PDFs** appears when the full batch is ready.
 
-The desk keeps the newest eight completed batches. A ninth removes the oldest temporary source and output files from Redis.
-
 ## Deploy with your AI assistant
 
-[Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy both candidates in one Project, confirm that they share one Redis resource, upload the sample CSV, and wait until every PDF is ready.
+[Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy both Services in one Project, confirm that they share one Redis resource, upload the sample CSV, and wait until every PDF is ready.
 
 Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) with [our agent instructions](https://app.tokay.io/llms.txt). Never put a Tokay token in this folder or in either deployed Service.
 
@@ -38,7 +36,7 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 1. Choose **Add code**, then **Git**.
 2. Create a repository, follow the Git setup commands shown by Tokay, and push this folder. Then choose **Configure service**.
 3. Both Services start included. Choose one Project, then choose **Go live with 2 services**.
-4. Verify that both Services use the same managed Redis resource for `REDIS_URL`, then continue the deployment. Choose **Go live** if prompted, then open the statement desk from the Web Service's live URL.
+4. Verify that both Services use the same managed Redis resource for `REDIS_URL`, then continue the deployment. Choose **Go live** if prompted, then open the statement page from the Web Service's live URL.
 
 ## Try it
 
@@ -50,13 +48,11 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 Start a larger batch, then stop the Background Worker while it is moving. Tokay restarts the process, and BullMQ returns the interrupted job to the queue. Watch the page continue from where the batch left off.
 
-This learning app keeps the newest eight batches. Creating a ninth removes the oldest CSV and PDFs from Redis, so do not use the example as a permanent statement archive.
-
 ## How it works
 
 You keep the page responsive because the Web Service validates the CSV and adds one BullMQ job per customer instead of rendering PDFs itself. The Worker processes two at a time and saves each result to Redis with an idempotent completion marker.
 
-The page polls batch metadata and serves individual files or a streamed ZIP. When statements become business records, move them to permanent object storage rather than stretching this intentionally short Redis history.
+The page polls batch metadata and serves individual files or a streamed ZIP. Redis keeps only the newest eight batches, and a ninth removes the oldest CSV and PDFs. When statements become business records, move them to permanent object storage.
 
 ## Secrets
 

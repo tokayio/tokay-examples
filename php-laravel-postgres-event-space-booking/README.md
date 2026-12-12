@@ -1,8 +1,8 @@
 # PHP Laravel PostgreSQL event space booking
 
-An event space site lets visitors compare rooms, reserve a future time, and avoid conflicting bookings. Tokay runs the Laravel page as a Web Service and checks upcoming reminders with a Scheduled Job.
+A Laravel booking site on PostgreSQL reserves event rooms and blocks double bookings. Tokay runs the site as a Web Service and reminders as a Scheduled Job.
 
-This project has the shape of a real app with public requests and scheduled work over one PostgreSQL database. Tokay recognizes both entry points and lets them share the database and encrypted Laravel key inside one Project.
+The booking site and the hourly reminder job share one PostgreSQL database. Tokay finds both entry points and gives them the same database and encrypted `APP_KEY` inside one Project.
 
 ## Guide and download
 
@@ -55,7 +55,7 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 On the Project page, choose **Environment**. Find the `APP_KEY` setup item, choose **Set value**, paste the value you generated, and save it. Both Services will use this same encrypted value.
 
-Next, open each Service's **Environment** page. Under **From your databases**, find `DATABASE_URL`, choose **Confirm database**, keep `app`, then choose **Confirm**. Do this for both Services so each one receives the same Project resource and logical database.
+Next, open each Service's **Environment** page. Under **From your databases**, find `DATABASE_URL`, choose **Confirm database**, keep `app`, then choose **Confirm**. Do this for both Services so they share the same database.
 
 After saving `APP_KEY` and connecting both Services to the `app` database, continue the deployment and choose **Go live** if prompted. When the Web Service is live, open the booking page from its URL.
 
@@ -67,7 +67,7 @@ After saving `APP_KEY` and connecting both Services to the `app` database, conti
 
 ## Turn on staff and email features
 
-Set `ADMIN_PASSWORD` under **From your code** on the Web Service's **Environment** page, then deploy the Web Service again. Open `/admin/bookings` and enter the password to see upcoming names, rooms, and times.
+Set `ADMIN_PASSWORD` under **From your code** on the Web Service's **Environment** page. Once Tokay redeploys the Web Service with the new password, open `/admin/bookings` and enter the password to see upcoming names, rooms, and times.
 
 The Scheduled Job records reminders in its run history by default. To send real email, set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_FROM` under **From your code** on its **Environment** page. Add a booking due within 24 hours, then choose **Run now**.
 

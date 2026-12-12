@@ -1,8 +1,8 @@
 # Python PostgreSQL daily sales report
 
-A daily sales desk shows yesterday's revenue, order count, weekly change, and leading products beside an archive of earlier reports. Tokay runs the generator every morning and keeps the Flask viewer live as a Web Service.
+A Python job builds a daily sales report in PostgreSQL for a Flask viewer. Tokay runs the generator as a Scheduled Job and the viewer as a Web Service.
 
-The two Python entry points share one PostgreSQL database, which is a useful shape when scheduled work creates something people return to later. Ninety days of fictional orders make the first report meaningful without another account.
+The generator and viewer share one PostgreSQL database, so each scheduled run leaves a report people can open later. Ninety days of fictional orders give the first report real numbers without another account.
 
 ## Guide and download
 
@@ -21,7 +21,7 @@ Run the same reporting date again and the existing report refreshes instead of p
 
 ## Deploy with your AI assistant
 
-[Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy both candidates in one Project, connect both to the same `app` PostgreSQL database, schedule the generator for 8am in your timezone, and verify one report in the viewer.
+[Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy both Services in one Project, connect both to the same `app` PostgreSQL database, schedule the generator for 8am in your timezone, and verify one report in the viewer.
 
 Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) with [our agent instructions](https://app.tokay.io/llms.txt). Never put a Tokay token in this folder or in either deployed Service.
 

@@ -1,6 +1,6 @@
 # Node Prisma migrations walkthrough
 
-A newsletter signup app walks one PostgreSQL database through an additive Prisma change and a populated table drop without losing the subscriber list. Tokay runs it as one Web Service and rehearses each migration against a copy of your data first.
+A Prisma newsletter app on PostgreSQL goes through a safe migration and a destructive one. Tokay runs the app as a Web Service and rehearses each migration.
 
 Use this walkthrough when you want to see the difference between a routine schema update and a release that deserves a human decision. Three Git tags hold the versions, and the setup below turns them into three commits in one standalone repository.
 
@@ -17,7 +17,7 @@ https://tokay.io/examples/downloads/node-prisma-migrations-walkthrough.zip.
 
 The **Field Notes** page collects a name and email, rejects duplicate addresses, and lists the people already reading.
 
-The second version adds **Confirm signup** beside each unconfirmed reader. Your existing names remain while the new field begins empty.
+The second version adds **Confirm signup** beside each unconfirmed reader. Your existing names stay, and the new field starts empty.
 
 The final version removes page visit tracking as a privacy cleanup. The page keeps subscriber and confirmation data because those records live in a different table.
 
@@ -91,13 +91,13 @@ git commit -m "Remove page visit tracking"
 git push tokay main
 ```
 
-3. Choose **Review release** and inspect the populated `public.PageVisit` drop. Apply it with downtime, then reopen **Field Notes** and confirm your signup is still present. In a production Project, the release also shows its restore point under **Database snapshots**.
+3. Choose **Review release** and inspect the populated `public.PageVisit` drop. Choose **Apply migration with downtime**, then reopen **Field Notes** and confirm your signup is still there.
 
-Your assistant sees the same stop as `ACTION_REQUIRED` with action `CONFIRM_RELEASE`. It must show you the rehearsal evidence and wait for your decision.
+Your assistant sees the same stop as `ACTION_REQUIRED` with action `CONFIRM_RELEASE`. Your assistant must show you the rehearsal evidence and wait for your decision.
 
 ## What protects your data
 
-The Prisma migration files stay with the code, but each change is tested against a copy of your data before production. This lets you see what the migration will do with the data shape you actually have.
+The Prisma migration files stay with the code, but each change is tested against a copy of your data before production. You see what the migration does to the data you actually have.
 
 The `v2-additive` migration only adds a nullable field. Under Normal mode, the successful rehearsal lets this release continue automatically.
 
@@ -109,7 +109,7 @@ If you confirm, Tokay takes a restorable production snapshot, applies the migrat
 
 The newsletter page lets you create and confirm signups while Prisma stores them in PostgreSQL. One fictional signup appears only when the list is empty, so it does not return after you add real data.
 
-Every database shape is committed under `prisma/migrations`. The three Git tags let the same app and database move through a safe additive change and a deliberate destructive change.
+Every schema version is committed under `prisma/migrations`. The three Git tags let the same app and database move through a safe additive change and a deliberate destructive change.
 
 You may notice a placeholder URL in `prisma.config.ts`. Prisma 7 requires a URL while generating the client, even though that step never connects to a database. Migrations and the running app always receive the real `DATABASE_URL` from Tokay.
 

@@ -1,8 +1,8 @@
 # Movie watchlist with React, Express, and PostgreSQL
 
-A React watchlist lets you plan movie and show nights through an Express JSON API backed by PostgreSQL. Tokay runs the frontend and API together as one Web Service.
+A React watchlist plans movie and show nights through an Express API backed by PostgreSQL. Tokay runs the frontend and API together as one Web Service.
 
-The repository pairs a Vite client with an Express server, which is a common shape for AI generated React apps with a backend. Tokay detects both parts and deploys them together.
+The repository pairs a Vite client with an Express server, which is a common layout for AI generated React apps with a backend. Tokay detects both parts and deploys them together.
 
 ## Guide and download
 
@@ -13,11 +13,11 @@ https://tokay.io/examples/downloads/node-vite-react-express-postgres-watchlist.z
 
 ## What it does
 
-The page shows a list of movies and shows that you can scroll, search by title, and filter by mood.
+The page lists movies and shows. Scroll the list, search by title, or filter by mood.
 
 You can switch the view between waiting, watched, and all. A live count shows how many titles are waiting.
 
-When you finish watching something, choose **Mark watched**. A watched title can be moved back to the planning list later.
+When you finish watching something, choose **Mark watched**. You can move a watched title back to the planning list later.
 
 You can add your own titles with a format and a mood, and they appear in the list right away.
 
@@ -57,11 +57,11 @@ Database setup for the watchlist is complete after its Service connects to `app`
 
 The Express server serves both the React page and the JSON API from one address. When you mark a title watched, the page calls the API and the API updates a row in PostgreSQL. Refresh or redeploy and your list looks the same, because the data lives in the database instead of the app.
 
-Tokay creates the PostgreSQL database after you confirm the connection detected in the code. It rehearses the migration against a copy before production and runs it during deployment. The app then adds a few starting titles so your first visit is not an empty page.
+Tokay creates the PostgreSQL database after you confirm the connection found in your code, then rehearses the migration against a copy before production and runs it during deployment. The app then adds a few starting titles so your first visit is not an empty page.
 
 ## Secrets
 
-This example needs none. Tokay supplies `DATABASE_URL` when you confirm the managed PostgreSQL database.
+The watchlist needs no secret. Tokay supplies `DATABASE_URL` when you confirm the managed PostgreSQL database.
 
 ## Grow from here
 

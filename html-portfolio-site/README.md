@@ -1,6 +1,6 @@
 # HTML portfolio site
 
-A responsive type designer portfolio gives visitors a home page, two detailed specimen pages, and an about page. Tokay serves the plain HTML and CSS as one Web Service.
+A static HTML and CSS portfolio site has a home page, two type specimen pages, and an about page. Tokay serves the folder as one Web Service.
 
 Use this example when your site is already a folder of pages and styles. The fictional designer's site relies on system fonts and CSS shapes, so you can publish it immediately and replace the content at your own pace.
 

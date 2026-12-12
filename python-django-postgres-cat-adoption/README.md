@@ -1,8 +1,8 @@
 # Python Django PostgreSQL cat adoption
 
-A cat adoption directory lets visitors search by name or temperament, browse shelter rooms, and compare each cat's status and personality. Tokay runs the Django project as one Web Service with PostgreSQL.
+A Django cat adoption directory lets visitors search by temperament and browse shelter rooms. Tokay runs the project as one Web Service with PostgreSQL.
 
-This is a regular Django project with templates, static styles, models, migrations, and optional admin access. Tokay handles those familiar pieces together, so you do not need a separate asset service or database process.
+You bring a regular Django project with templates, static files, models, migrations, and the admin. Tokay runs the migrations and serves the static files with the app, so there is no separate asset host or database server to set up.
 
 ## Guide and download
 
@@ -63,11 +63,11 @@ Choose **Environment** on the directory Service.
 
 1. Search for `calm`, then open the **Library** room.
 2. Deploy the same code again after the directory is live.
-3. Repeat the search. The cats and their adoption status remain in PostgreSQL.
+3. Repeat the search. The same cats and statuses come back from PostgreSQL.
 
 ## Turn on the admin
 
-Open the Service's **Environment** page. Find `ADMIN_PASSWORD` under **From your code**, choose **Set value**, then deploy again. Sign in at `/admin/` with username `shelter-admin` and the password you set. Change a cat's status, then return to the directory to see the update.
+Open the Service's **Environment** page. Find `ADMIN_PASSWORD` under **From your code**, choose **Set value**, and save it. Tokay redeploys the directory with the new value. Sign in at `/admin/` with username `shelter-admin` and the password you set. Change a cat's status, then return to the directory to see the update.
 
 You choose the admin password. The app never generates or prints one in the logs.
 

@@ -1,8 +1,8 @@
 # Python PDF invoice generator
 
-A billing desk turns client and line item details into a polished PDF, assigns the next invoice number, and keeps recent files ready to download. Tokay runs the FastAPI app as one Web Service with persistent SQLite and document storage.
+A Python FastAPI app renders PDF invoices with WeasyPrint and numbers them in SQLite. Tokay runs it as one Web Service with persistent storage.
 
-Use it when a browser action needs native document rendering and a durable local record. You declare normal Python packages while Tokay supplies the system libraries WeasyPrint needs.
+Use this example when a browser action needs native document rendering and a durable local record. You declare normal Python packages while Tokay supplies the system libraries WeasyPrint needs.
 
 ## Guide and download
 
@@ -31,7 +31,7 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 2. Upload this whole folder and choose **Analyze**.
 3. Tokay detects one Web Service. Choose a Project, then choose **Go live**.
 4. Continue the deployment and choose **Go live** if prompted.
-5. When the Service status says **Live**, click the live URL in the top section to open the invoice desk.
+5. When the Service status says **Live**, click the live URL in the top section to open the invoice page.
 
 ## Push with Git
 
@@ -39,7 +39,7 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 2. Create a repository and follow the Git setup commands shown by Tokay.
 3. Push this folder, then choose **Configure service**. Choose a Project, then choose **Go live**.
 4. Continue the deployment and choose **Go live** if prompted.
-5. When the Service status says **Live**, click the live URL in the top section to open the invoice desk.
+5. When the Service status says **Live**, click the live URL in the top section to open the invoice page.
 
 ## Try it
 

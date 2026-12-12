@@ -1,8 +1,8 @@
 # Remote MCP server with OAuth
 
-A personal task inbox lets each visitor connect an MCP client, authorize with their email, and manage only their own saved tasks. Tokay runs the Express and SQLite app as one Web Service and supplies the OAuth layer around it.
+A remote MCP server built with Express and SQLite gives each person a private task inbox. Tokay runs it as one Web Service and handles the OAuth sign in.
 
-Use it when real people should approve an AI client without sharing accounts or letting one visitor choose another person's data. Your app receives a verified identity and keeps its tool logic focused on tasks.
+Use this example when real people should approve an AI client without sharing accounts or letting one visitor choose another person's data. Your app receives a verified identity and keeps its tool logic focused on tasks.
 
 ## Guide and download
 
@@ -23,7 +23,7 @@ A second visitor uses the same endpoint but starts with an empty inbox. The app 
 
 [Connect your assistant to Tokay](https://tokay.io/getting-started/use-your-ai-assistant) once if you haven't yet. Then give it this folder or the example's GitHub URL, and ask it to deploy the app, restrict it to your email, connect to `/mcp` with OAuth, create a task, and prove a second visitor cannot see it.
 
-This example uses two MCP connections. Tokay MCP is how your assistant deploys it. The task tools are a separate MCP server, and visitors reach them by signing in with OAuth.
+This example uses two MCP connections. Your assistant deploys the app through Tokay MCP. The task tools are a separate MCP server, and visitors reach them by signing in with OAuth.
 
 Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) with [our agent instructions](https://app.tokay.io/llms.txt). Never put a Tokay token in this folder or in the deployed app.
 
@@ -50,7 +50,7 @@ OAuth is automatic for Private Tokay apps. There are no client IDs, callback URL
 1. Switch the Service from **Public** to **Private** with the control beside its name.
 2. Open the **Access** tab. Under **Who can open it**, add the email of each visitor who should connect.
 
-Private Services automatically publish the standard MCP metadata for protected resources and OAuth authorization servers. Each visitor signs in and approves their own connection. The builder does not mint a token on their behalf.
+Private Services automatically publish the standard MCP metadata for protected resources and OAuth authorization servers. Each visitor signs in and approves their own connection, so you never create a token for them.
 
 ## Connect from Claude Code
 
@@ -76,7 +76,7 @@ If you add a second visitor, have them connect with their own email. Their list 
 
 You do not need to trust identity sent by the MCP tool call. Tokay's access layer publishes OAuth discovery, completes consent, validates the bearer token, removes it, and injects trusted identity headers only after authorization succeeds.
 
-The app requires a human actor on every `/mcp` request. Every task query includes `X-Tokay-Actor-Id` as its owner key. Machine credentials and anonymous calls are rejected because this inbox belongs to individual people.
+The app requires a signed in person on every `/mcp` request. Every task query includes `X-Tokay-Actor-Id` as its owner key. Machine credentials and anonymous calls are rejected because this inbox belongs to individual people.
 
 ## Secrets
 
@@ -84,4 +84,4 @@ You have no OAuth secret to configure. Tokay owns authorization and passes verif
 
 ## Grow from here
 
-Use the [private sales analytics MCP server](../node-express-sqlite-mcp-orders) when your headless agent should connect as a Machine with their own credential instead of using a person's OAuth grant.
+Use the [private sales analytics MCP server](../node-express-sqlite-mcp-orders) when your headless agent should connect as a Machine with its own credential instead of using a person's OAuth grant.

@@ -1,6 +1,6 @@
 # Node Kimi K3 streaming chat
 
-A Kimi K3 chat page streams long answers, renders readable Markdown, and carries the complete thread into every follow up. Tokay runs the Express app as one Web Service and keeps your Moonshot API key encrypted.
+A Node.js Kimi K3 chat streams Markdown answers and keeps the whole thread for follow ups. Tokay runs it as one Web Service with your Moonshot key encrypted.
 
 Use this example when you want to see how a reasoning model's conversation state and usage data move through a small hosted chat. Your Moonshot account needs Kimi K3 access before the Service can answer.
 
@@ -43,7 +43,7 @@ Working from a script instead? Use the [Tokay API](https://tokay.io/docs/api) wi
 
 ## Add your Kimi API key
 
-Create a key in the [Kimi API Platform](https://platform.kimi.ai/console/api-keys). On the Service page, open **Environment** and find `MOONSHOT_API_KEY` under **From your code**. Choose **Set value**, then paste and save your Kimi key. It stays encrypted.
+Create a key in the [Kimi API Platform](https://platform.kimi.ai/console/api-keys). On the Service page, open **Environment** and find `MOONSHOT_API_KEY` under **From your code**. Choose **Set value**, then paste and save your Kimi key, which Tokay stores encrypted.
 
 After saving the Kimi key, continue the deployment and choose **Go live** if prompted. Open the chat from the live URL at the top of the Service.
 

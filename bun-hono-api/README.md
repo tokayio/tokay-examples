@@ -1,8 +1,8 @@
 # Bun Hono API
 
-A Hono todo API reports its Bun version, answers health checks, and supports listing or adding todos. Tokay recognizes the Bun project and runs it as one Web Service.
+A Bun and Hono todo API reports its Bun version and answers health checks. Tokay recognizes the Bun project and runs it as one Web Service.
 
-Bring the same TypeScript entry point, package file, and lockfile you use during development. Tokay keeps Bun as the runtime instead of translating the app to Node.js.
+Bring the same TypeScript entry point, `package.json`, and `bun.lock` you use during development. Your API runs on Bun in production, the same runtime you develop with.
 
 ## Guide and download
 
@@ -51,7 +51,7 @@ curl -X POST "$APP_URL/todos" \
 curl "$APP_URL/todos"
 ```
 
-The item appears while this instance is running. Deploy again and the list returns to its three samples because the starter does not include durable storage.
+The item appears while this process is running. Deploy again and the list returns to its three samples, because Bun holds the list in memory.
 
 ## How it works
 
@@ -59,7 +59,7 @@ You can keep Hono's fetch style handler and Bun start command. Tokay installs fr
 
 ## Secrets
 
-You have no secrets to add. The example talks only to its callers.
+You have no secrets to add, since the API calls no outside service.
 
 ## Grow from here
 

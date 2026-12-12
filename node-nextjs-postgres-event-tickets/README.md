@@ -1,6 +1,6 @@
 # Node Next.js PostgreSQL event tickets
 
-A workshop ticket site shows live availability, accepts orders for up to six seats, and issues a ticket code after checkout. Tokay runs the Next.js app as one Web Service with PostgreSQL, so orders and seat counts survive every deployment.
+A Next.js ticket site on PostgreSQL sells workshop seats and issues a ticket code at checkout. Tokay runs it as one Web Service, and orders survive deploys.
 
 You can try the complete experience without opening a payment account. The built in free test mode follows the same order and ticket path, while optional Stripe test keys let you connect a real hosted checkout later.
 
@@ -17,7 +17,7 @@ The event page shows the workshop date, venue, price, and current number of seat
 
 Use the minus and plus buttons to choose between one and six seats. Press **Complete free test order** and the next page gives you a ticket code with your reservation details.
 
-When Stripe test mode is connected, the button changes to **Continue to Stripe test checkout**. The app waits for Stripe's signed confirmation before it issues that ticket.
+When Stripe test mode is connected, the button changes to **Continue to Stripe test checkout**.
 
 ## Deploy with your AI assistant
 
@@ -61,16 +61,15 @@ Use the live Service URL that already works in free test mode.
 2. In Stripe, add a test webhook endpoint using your live URL followed by `/api/stripe/webhook`.
 3. Subscribe that endpoint to `checkout.session.completed`, then copy the webhook signing secret Stripe creates for it.
 4. Open the Service's **Environment** page. Find `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` under **From your code**.
-5. Choose **Set value** for each one, paste the matching value, and save it.
-6. Deploy the Service again.
+5. Choose **Set value** for each one, paste the matching value, and save it. Tokay redeploys the Service with the new values.
 
-The checkout button will now open Stripe in test mode. Complete a payment with a Stripe test card, then return to the ticket page. The app waits for Stripe's signed confirmation before issuing the ticket.
+The checkout button now opens Stripe in test mode. Pay with a Stripe test card, then return to the ticket page.
 
 ## How it works
 
 You get a current seat count in the first page response because Next.js reads PostgreSQL on the server. The browser handles quantity changes and starts checkout, while the database keeps each order and ticket code.
 
-Drizzle keeps the schema with the source. Tokay rehearses its committed migration before applying it. Free test orders complete in one transaction, while Stripe orders remain pending until a valid signed webhook arrives.
+Drizzle keeps the schema with the source. Tokay rehearses each committed migration before applying it to production. Free test orders complete in one transaction, while Stripe orders stay pending until Stripe's signed webhook confirms the payment.
 
 ## Secrets
 

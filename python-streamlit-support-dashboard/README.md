@@ -1,8 +1,8 @@
 # Python Streamlit support dashboard
 
-A support dashboard helps coworkers track open tickets, response time, queue history, category backlog, and notes for the next shift. Tokay runs the Streamlit app as one private Web Service without adding sign in code to the project.
+A Python Streamlit dashboard tracks support tickets, response times, and shift notes in PostgreSQL. Tokay runs it as a private Web Service.
 
-This is a good fit for an internal tool built quickly from Python data components. Streamlit stays focused on the dashboard, PostgreSQL keeps shared state, and Tokay decides who may reach it.
+This example fits an internal tool built quickly from Python data components. Streamlit draws the dashboard, PostgreSQL keeps the shared state, and Tokay controls who can open the page, so the app needs no sign in code.
 
 ## Guide and download
 
@@ -56,20 +56,20 @@ Open the live URL in a signed out browser. Tokay starts the sign in flow before 
 
 1. Narrow **Date range** and note how the queue chart and metrics change.
 2. Edit one team annotation and press **Save annotations**.
-3. Deploy the dashboard again. Your note and the 90 day ticket history remain in PostgreSQL.
+3. Deploy the dashboard again. Your note and the 90 day ticket history are still in PostgreSQL.
 
 ## How it works
 
 You can build the whole interface with ordinary Streamlit components. Pandas supplies the chart data, while SQLAlchemy reads and updates the same PostgreSQL database for every coworker.
 
-The Alembic migration stays beside the app, and Tokay tests it against a copy before applying it. Fictional ticket history appears only when the tables are empty.
+The Alembic migration stays beside the app, and Tokay tests the migration against a copy of the database first. Fictional ticket history appears only when the tables are empty.
 
 Tokay stops unapproved visitors before Streamlit handles their request. You can add a company email domain or specific people without changing Python code.
 
 ## Secrets
 
-You do not need an application secret. Tokay supplies `DATABASE_URL`, and the Service's access list controls who can open it.
+You do not need an application secret. Tokay supplies `DATABASE_URL`, and the Service's access list controls who can open the dashboard.
 
 ## Grow from here
 
-Try [visitor registration](../node-internal-visitor-registration) when one path in a private app needs to remain public.
+Try [visitor registration](../node-internal-visitor-registration) when one path in a private app needs to stay public.
